@@ -43,8 +43,6 @@ export default function AdminPage() {
     { key: 'messages', label: 'Pesan Masuk' },
     { key: 'users', label: 'Akun User' },
   ];
-  const allTabs = [...contentTabs, ...otherTabs];
-  const currentLabel = allTabs.find((t) => t.key === tab)?.label || 'Dashboard';
 
   const select = (key) => {
     setTab(key);
@@ -63,6 +61,14 @@ export default function AdminPage() {
 
   return (
     <div className="admin-shell">
+      <button
+        className="admin-burger-float"
+        onClick={() => setSidebarOpen(true)}
+        aria-label="Buka menu"
+      >
+        ☰
+      </button>
+
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-brand">⚙️ Admin LabRiset</div>
 
@@ -72,6 +78,12 @@ export default function AdminPage() {
 
           <p className="admin-menu-label">Lainnya</p>
           {otherTabs.map((item) => <MenuItem key={item.key} item={item} />)}
+
+          <p className="admin-menu-label">Navigasi</p>
+          <a className="admin-sidebar-link" href="/" target="_blank" rel="noreferrer">
+            <span className="admin-menu-icon">🌐</span>
+            Lihat Situs ↗
+          </a>
         </nav>
 
         <div className="admin-sidebar-foot">
@@ -94,14 +106,6 @@ export default function AdminPage() {
       />
 
       <div className="admin-content">
-        <header className="admin-topbar">
-          <button className="admin-burger" onClick={() => setSidebarOpen(true)} aria-label="Buka menu">☰</button>
-          <h1>{currentLabel}</h1>
-          <div className="admin-topbar-right">
-            <a className="admin-link" href="/" target="_blank" rel="noreferrer">Lihat Situs ↗</a>
-          </div>
-        </header>
-
         <main className="admin-main">
           {RESOURCE_ORDER.includes(tab) && (
             <AdminResource resource={tab} label={SCHEMAS[tab].label} fields={SCHEMAS[tab].fields} />
