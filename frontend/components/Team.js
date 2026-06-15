@@ -1,13 +1,6 @@
 import Thumb from '@/components/Thumb';
 import Icon from '@/components/Icon';
-
-// Pemetaan jenis tautan -> ikon Material Symbols
-const LINK_ICONS = {
-  Email: 'mail',
-  Scholar: 'school',
-  LinkedIn: 'link',
-  GitHub: 'code',
-};
+import { LINK_ICON_BY_TITLE } from '@/lib/links';
 
 export default function Team({ members = [] }) {
   return (
@@ -20,23 +13,35 @@ export default function Team({ members = [] }) {
         </p>
 
         <div className="team-grid">
-          {members.map((m) => (
-            <div className="team-card" key={m.id}>
-              <div className="team-avatar">
-                <Thumb image={m.image} title={m.name} />
+          {members.map((m) => {
+            const links = (m.links || []).filter((l) => l && l.url);
+            return (
+              <div className="team-card" key={m.id}>
+                <div className="team-avatar">
+                  <Thumb image={m.image} title={m.name} />
+                </div>
+                <h3>{m.name}</h3>
+                <div className="role">{m.role}</div>
+                <div className="affil">{m.affiliation}</div>
+                {links.length > 0 && (
+                  <div className="team-links">
+                    {links.map((link, i) => (
+                      <a
+                        className="team-link"
+                        href={link.url}
+                        title={link.title}
+                        target="_blank"
+                        rel="noreferrer"
+                        key={i}
+                      >
+                        <Icon name={LINK_ICON_BY_TITLE[link.title] || 'link'} />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
-              <h3>{m.name}</h3>
-              <div className="role">{m.role}</div>
-              <div className="affil">{m.affiliation}</div>
-              <div className="team-links">
-                {(m.links || []).map((link, i) => (
-                  <a className="team-link" href="#" title={link.title} key={i}>
-                    <Icon name={LINK_ICONS[link.title] || 'link'} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

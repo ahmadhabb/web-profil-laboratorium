@@ -127,32 +127,51 @@ const TEAM = [
   {
     name: 'Dr. Dewi Santosa, M.T.', role: 'Ketua Laboratorium',
     affiliation: 'Dosen Tetap · S3 ITB', image: null,
-    links: [{ title: 'Email' }, { title: 'Scholar' }, { title: 'LinkedIn' }],
+    links: [
+      { title: 'Email', url: 'mailto:dewi.santosa@unib.ac.id' },
+      { title: 'Scholar', url: 'https://scholar.google.com/' },
+    ],
   },
   {
     name: 'Rizky Pratama, M.Sc.', role: 'Peneliti Senior — AI',
     affiliation: 'Dosen Tetap · S2 UI', image: null,
-    links: [{ title: 'Email' }, { title: 'Scholar' }, { title: 'LinkedIn' }],
+    links: [
+      { title: 'Email', url: 'mailto:rizky.pratama@unib.ac.id' },
+      { title: 'Scholar', url: 'https://scholar.google.com/' },
+      { title: 'GitHub', url: 'https://github.com/' },
+    ],
   },
   {
     name: 'Andi Hidayat, M.Kom.', role: 'Peneliti — Cybersecurity',
     affiliation: 'Dosen Tetap · S2 UGM', image: null,
-    links: [{ title: 'Email' }, { title: 'Scholar' }, { title: 'GitHub' }],
+    links: [
+      { title: 'Email', url: 'mailto:andi.hidayat@unib.ac.id' },
+      { title: 'GitHub', url: 'https://github.com/' },
+    ],
   },
   {
     name: 'Siti Nuraini, M.T.', role: 'Peneliti — Jaringan',
     affiliation: 'Dosen Luar Biasa · S2 ITS', image: null,
-    links: [{ title: 'Email' }, { title: 'Scholar' }, { title: 'LinkedIn' }],
+    links: [
+      { title: 'Email', url: 'mailto:siti.nuraini@unib.ac.id' },
+      { title: 'Scholar', url: 'https://scholar.google.com/' },
+    ],
   },
   {
     name: 'Bagas Wicaksono', role: 'Mahasiswa S2',
     affiliation: 'Riset ML · Semester 3', image: null,
-    links: [{ title: 'Email' }, { title: 'GitHub' }],
+    links: [
+      { title: 'Email', url: 'mailto:bagas.wicaksono@unib.ac.id' },
+      { title: 'GitHub', url: 'https://github.com/' },
+    ],
   },
   {
     name: 'Lina Fitriani', role: 'Mahasiswi S2',
     affiliation: 'Riset NLP · Semester 1', image: null,
-    links: [{ title: 'Email' }, { title: 'GitHub' }],
+    links: [
+      { title: 'Email', url: 'mailto:lina.fitriani@unib.ac.id' },
+      { title: 'GitHub', url: 'https://github.com/' },
+    ],
   },
 ];
 

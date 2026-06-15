@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { apiFetch, uploadFile } from '@/lib/auth';
 import { resolveImage } from '@/lib/media';
 import { toISODate } from '@/lib/format';
+import { TEAM_LINKS } from '@/lib/links';
 import Icon from '@/components/Icon';
 
 // Daftar tahun 1950 .. tahun sekarang (terbaru di atas)
@@ -19,7 +20,15 @@ function itemToForm(fields, item) {
     if (f.type === 'json') form[f.name] = v != null ? JSON.stringify(v, null, 2) : '';
     else if (f.type === 'date') form[f.name] = toISODate(v);
     else if (f.type === 'year') form[f.name] = v != null && v !== '' ? String(v) : String(CURRENT_YEAR);
-    else form[f.name] = v != null ? String(v) : '';
+    else if (f.type === 'links') {
+      const arr = Array.isArray(v) ? v : [];
+      const obj = {};
+      for (const l of TEAM_LINKS) {
+        const found = arr.find((x) => x && x.title === l.key);
+        obj[l.key] = found && found.url ? String(found.url) : '';
+      }
+      form[f.name] = obj;
+    } else form[f.name] = v != null ? String(v) : '';
   }
   return form;
 }
@@ -29,7 +38,12 @@ function formToPayload(fields, form) {
   const payload = {};
   for (const f of fields) {
     const raw = form[f.name];
-    if (f.type === 'number' || f.type === 'year') {
+    if (f.type === 'links') {
+      const obj = raw || {};
+      payload[f.name] = TEAM_LINKS
+        .filter((l) => String(obj[l.key] || '').trim())
+        .map((l) => ({ title: l.key, url: String(obj[l.key]).trim() }));
+    } else if (f.type === 'number' || f.type === 'year') {
       payload[f.name] = raw === '' ? 0 : Number(raw);
     } else if (f.type === 'json') {
       payload[f.name] = raw.trim() === '' ? [] : JSON.parse(raw); // bisa throw -> ditangkap caller
@@ -78,6 +92,9 @@ export default function AdminResource({ resource, label, fields }) {
   const cancel = () => { setEditingId(null); setError(''); };
 
   const onChange = (name, value) => setForm((f) => ({ ...f, [name]: value }));
+
+  const onChangeLink = (field, key, value) =>
+    setForm((f) => ({ ...f, [field]: { ...(f[field] || {}), [key]: value } }));
 
   const handleUpload = async (name, file) => {
     if (!file) return;
@@ -196,6 +213,22 @@ export default function AdminResource({ resource, label, fields }) {
                     <option key={y} value={y}>{y}</option>
                   ))}
                 </select>
+              ) : f.type === 'links' ? (
+                <div className="admin-links-field">
+                  {TEAM_LINKS.map((l) => (
+                    <div className="admin-links-row" key={l.key}>
+                      <span className="admin-links-label">
+                        <Icon name={l.icon} /> {l.label}
+                      </span>
+                      <input
+                        type="text"
+                        value={(form[f.name] && form[f.name][l.key]) || ''}
+                        placeholder={l.placeholder}
+                        onChange={(e) => onChangeLink(f.name, l.key, e.target.value)}
+                      />
+                    </div>
+                  ))}
+                </div>
               ) : f.type === 'textarea' || f.type === 'json' ? (
                 <textarea
                   id={`${resource}-${f.name}`}

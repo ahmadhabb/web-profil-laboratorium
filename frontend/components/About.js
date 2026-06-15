@@ -12,29 +12,38 @@ export default function About() {
         </p>
 
         <div className="about-grid">
-          <div className="about-card">
-            <div className="about-icon blue">
-              <Icon name="visibility" />
+          <div className="about-visual">
+            <div className="about-visual-ph">
+              <Icon name="add_photo_alternate" />
+              <span>Placeholder Gambar Laboratorium</span>
             </div>
-            <h3>Visi</h3>
-            <p>
-              Menjadi laboratorium riset unggulan di tingkat nasional dan
-              internasional dalam pengembangan teknologi informasi yang inovatif,
-              berkelanjutan, dan berdampak nyata bagi masyarakat.
-            </p>
           </div>
 
-          <div className="about-card">
-            <div className="about-icon teal">
-              <Icon name="flag" />
+          <div className="about-cards">
+            <div className="about-card">
+              <div className="about-icon blue">
+                <Icon name="visibility" />
+              </div>
+              <h3>Visi</h3>
+              <p>
+                Menjadi laboratorium riset unggulan di tingkat nasional dan
+                internasional dalam pengembangan teknologi informasi yang inovatif,
+                berkelanjutan, dan berdampak nyata bagi masyarakat.
+              </p>
             </div>
-            <h3>Misi</h3>
-            <p>
-              Menyelenggarakan riset berkualitas tinggi, membina sumber daya
-              manusia yang inovatif, membangun kemitraan strategis dengan industri
-              dan pemerintah, serta mempublikasikan hasil penelitian di jurnal
-              bereputasi.
-            </p>
+
+            <div className="about-card">
+              <div className="about-icon teal">
+                <Icon name="flag" />
+              </div>
+              <h3>Misi</h3>
+              <p>
+                Menyelenggarakan riset berkualitas tinggi, membina sumber daya
+                manusia yang inovatif, membangun kemitraan strategis dengan industri
+                dan pemerintah, serta mempublikasikan hasil penelitian di jurnal
+                bereputasi.
+              </p>
+            </div>
           </div>
         </div>
       </div>

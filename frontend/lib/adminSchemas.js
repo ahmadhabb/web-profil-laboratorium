@@ -21,12 +21,7 @@ export const SCHEMAS = {
       { name: 'role', label: 'Peran', type: 'text' },
       { name: 'affiliation', label: 'Afiliasi', type: 'text' },
       { name: 'image', label: 'Foto (URL atau upload)', type: 'image' },
-      {
-        name: 'links',
-        label: 'Links (format JSON)',
-        type: 'json',
-        placeholder: '[{"title":"Email"},{"title":"Scholar"},{"title":"GitHub"}]',
-      },
+      { name: 'links', label: 'Tautan (kosongkan bila tidak ada)', type: 'links' },
       { name: 'sort', label: 'Urutan', type: 'number' },
     ],
   },
