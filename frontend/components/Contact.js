@@ -134,9 +134,14 @@ export default function Contact() {
           </form>
         </div>
 
-        <div className="map-placeholder">
-          <Icon name="map" />
-          <p>Peta lokasi laboratorium — embed Google Maps di sini</p>
+        <div className="map-embed">
+          <iframe
+            title="Lokasi Universitas Bengkulu"
+            src="https://maps.google.com/maps?q=Universitas%20Bengkulu&z=15&hl=id&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>
