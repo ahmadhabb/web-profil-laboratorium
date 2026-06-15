@@ -1,6 +1,6 @@
 export default function Navbar() {
   return (
-    <nav>
+    <nav className="site-nav">
       <a href="#" className="nav-brand">
         <div className="nav-logo-mark">
           <svg viewBox="0 0 18 18" fill="none">
