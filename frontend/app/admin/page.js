@@ -8,11 +8,22 @@ import AdminResource from '@/components/admin/AdminResource';
 import Messages from '@/components/admin/Messages';
 import Users from '@/components/admin/Users';
 
+const ICONS = {
+  research: '🔬',
+  team: '👥',
+  publications: '📚',
+  facilities: '🏢',
+  news: '📰',
+  messages: '✉️',
+  users: '🔑',
+};
+
 export default function AdminPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [tab, setTab] = useState('research');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     apiFetch('/api/auth/me')
@@ -27,42 +38,78 @@ export default function AdminPage() {
     return <div className="admin-login-wrap"><p className="admin-muted">Memeriksa sesi…</p></div>;
   }
 
-  const tabs = [
-    ...RESOURCE_ORDER.map((key) => ({ key, label: SCHEMAS[key].label })),
-    { key: 'messages', label: 'Pesan' },
-    { key: 'users', label: 'User' },
+  const contentTabs = RESOURCE_ORDER.map((key) => ({ key, label: SCHEMAS[key].label }));
+  const otherTabs = [
+    { key: 'messages', label: 'Pesan Masuk' },
+    { key: 'users', label: 'Akun User' },
   ];
+  const allTabs = [...contentTabs, ...otherTabs];
+  const currentLabel = allTabs.find((t) => t.key === tab)?.label || 'Dashboard';
+
+  const select = (key) => {
+    setTab(key);
+    setSidebarOpen(false);
+  };
+
+  const MenuItem = ({ item }) => (
+    <button
+      className={`admin-menu-item ${tab === item.key ? 'active' : ''}`}
+      onClick={() => select(item.key)}
+    >
+      <span className="admin-menu-icon">{ICONS[item.key]}</span>
+      {item.label}
+    </button>
+  );
 
   return (
-    <div className="admin-wrap">
-      <header className="admin-header">
-        <div className="admin-brand">⚙️ Admin LabRiset</div>
-        <div className="admin-header-right">
-          <a className="admin-link" href="/" target="_blank" rel="noreferrer">Lihat Situs ↗</a>
-          <span className="admin-user">👤 {user?.username}</span>
-          <button className="admin-btn" onClick={logout}>Keluar</button>
+    <div className="admin-shell">
+      <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="admin-sidebar-brand">⚙️ Admin LabRiset</div>
+
+        <nav className="admin-menu">
+          <p className="admin-menu-label">Konten</p>
+          {contentTabs.map((item) => <MenuItem key={item.key} item={item} />)}
+
+          <p className="admin-menu-label">Lainnya</p>
+          {otherTabs.map((item) => <MenuItem key={item.key} item={item} />)}
+        </nav>
+
+        <div className="admin-sidebar-foot">
+          <div className="admin-sidebar-user">
+            <div className="admin-avatar">
+              {user?.username?.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div className="name">{user?.username}</div>
+              <div className="sub">Administrator</div>
+            </div>
+          </div>
+          <button className="admin-btn block" onClick={logout}>Keluar</button>
         </div>
-      </header>
+      </aside>
 
-      <nav className="admin-tabs">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            className={`admin-tab ${tab === t.key ? 'active' : ''}`}
-            onClick={() => setTab(t.key)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
+      <div
+        className={`admin-overlay ${sidebarOpen ? 'show' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+      />
 
-      <main className="admin-main">
-        {RESOURCE_ORDER.includes(tab) && (
-          <AdminResource resource={tab} label={SCHEMAS[tab].label} fields={SCHEMAS[tab].fields} />
-        )}
-        {tab === 'messages' && <Messages />}
-        {tab === 'users' && <Users currentUser={user} />}
-      </main>
+      <div className="admin-content">
+        <header className="admin-topbar">
+          <button className="admin-burger" onClick={() => setSidebarOpen(true)} aria-label="Buka menu">☰</button>
+          <h1>{currentLabel}</h1>
+          <div className="admin-topbar-right">
+            <a className="admin-link" href="/" target="_blank" rel="noreferrer">Lihat Situs ↗</a>
+          </div>
+        </header>
+
+        <main className="admin-main">
+          {RESOURCE_ORDER.includes(tab) && (
+            <AdminResource resource={tab} label={SCHEMAS[tab].label} fields={SCHEMAS[tab].fields} />
+          )}
+          {tab === 'messages' && <Messages />}
+          {tab === 'users' && <Users currentUser={user} />}
+        </main>
+      </div>
     </div>
   );
 }
