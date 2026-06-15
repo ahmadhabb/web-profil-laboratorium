@@ -1,3 +1,5 @@
+import Thumb from '@/components/Thumb';
+
 export default function ResearchSection({ items = [] }) {
   return (
     <section id="penelitian">
@@ -11,8 +13,8 @@ export default function ResearchSection({ items = [] }) {
         <div className="research-grid">
           {items.map((item) => (
             <div className="research-card" key={item.id}>
-              <div className="rc-icon" style={{ background: item.icon_bg }}>
-                {item.icon}
+              <div className="rc-icon">
+                <Thumb image={item.image} title={item.title} />
               </div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>

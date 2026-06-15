@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Icon from '@/components/Icon';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -43,7 +44,7 @@ export default function Contact() {
         <div className="contact-grid">
           <div className="contact-info">
             <div className="cinfo-item">
-              <div className="cinfo-icon">📍</div>
+              <div className="cinfo-icon"><Icon name="location_on" /></div>
               <div>
                 <h4>Alamat</h4>
                 <p>
@@ -56,21 +57,21 @@ export default function Contact() {
               </div>
             </div>
             <div className="cinfo-item">
-              <div className="cinfo-icon">✉️</div>
+              <div className="cinfo-icon"><Icon name="mail" /></div>
               <div>
                 <h4>Email</h4>
                 <p>lab.riset@ft.universitas.ac.id</p>
               </div>
             </div>
             <div className="cinfo-item">
-              <div className="cinfo-icon">📞</div>
+              <div className="cinfo-icon"><Icon name="call" /></div>
               <div>
                 <h4>Telepon</h4>
                 <p>(0123) 456-7890 ext. 301</p>
               </div>
             </div>
             <div className="cinfo-item">
-              <div className="cinfo-icon">⏰</div>
+              <div className="cinfo-icon"><Icon name="schedule" /></div>
               <div>
                 <h4>Jam Operasional</h4>
                 <p>Senin – Jumat: 08.00 – 17.00 WIB</p>
@@ -134,7 +135,7 @@ export default function Contact() {
         </div>
 
         <div className="map-placeholder">
-          <span>🗺️</span>
+          <Icon name="map" />
           <p>Peta lokasi laboratorium — embed Google Maps di sini</p>
         </div>
       </div>

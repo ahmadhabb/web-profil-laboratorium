@@ -54,3 +54,23 @@ export async function apiFetch(path, options = {}) {
   if (!res.ok) throw new Error((data && data.error) || `Gagal (HTTP ${res.status}).`);
   return data;
 }
+
+// Upload file gambar (multipart). Kembalikan path relatif: /uploads/<file>
+export async function uploadFile(file) {
+  const token = getToken();
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch(`${API_URL}/api/upload`, {
+    method: 'POST',
+    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: fd,
+  });
+  if (res.status === 401) {
+    clearToken();
+    if (typeof window !== 'undefined') window.location.href = '/admin/login';
+    throw new Error('Sesi berakhir. Silakan login kembali.');
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((data && data.error) || 'Upload gagal.');
+  return data.url;
+}

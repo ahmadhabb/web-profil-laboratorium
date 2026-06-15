@@ -1,3 +1,14 @@
+import Thumb from '@/components/Thumb';
+import Icon from '@/components/Icon';
+
+// Pemetaan jenis tautan -> ikon Material Symbols
+const LINK_ICONS = {
+  Email: 'mail',
+  Scholar: 'school',
+  LinkedIn: 'link',
+  GitHub: 'code',
+};
+
 export default function Team({ members = [] }) {
   return (
     <section id="tim">
@@ -11,11 +22,8 @@ export default function Team({ members = [] }) {
         <div className="team-grid">
           {members.map((m) => (
             <div className="team-card" key={m.id}>
-              <div
-                className="team-avatar"
-                style={{ background: `linear-gradient(135deg, ${m.avatar_from}, ${m.avatar_to})` }}
-              >
-                {m.initials}
+              <div className="team-avatar">
+                <Thumb image={m.image} title={m.name} />
               </div>
               <h3>{m.name}</h3>
               <div className="role">{m.role}</div>
@@ -23,7 +31,7 @@ export default function Team({ members = [] }) {
               <div className="team-links">
                 {(m.links || []).map((link, i) => (
                   <a className="team-link" href="#" title={link.title} key={i}>
-                    {link.label}
+                    <Icon name={LINK_ICONS[link.title] || 'link'} />
                   </a>
                 ))}
               </div>

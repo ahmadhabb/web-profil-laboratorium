@@ -1,7 +1,10 @@
 'use strict';
 
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
+const multer = require('multer');
 const { db, init } = require('./db');
 const { hashPassword, verifyPassword, signToken, authRequired } = require('./auth');
 
@@ -12,6 +15,37 @@ const PORT = process.env.PORT || 4000;
 
 app.use(cors());
 app.use(express.json());
+
+// ───────────────────────── UPLOAD GAMBAR ─────────────────────────
+const uploadDir = path.join(__dirname, 'uploads');
+fs.mkdirSync(uploadDir, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadDir),
+  filename: (req, file, cb) => {
+    const ext = (path.extname(file.originalname) || '').toLowerCase();
+    const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
+    cb(null, `${unique}${ext}`);
+  },
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
+  fileFilter: (req, file, cb) => {
+    if (/^image\//.test(file.mimetype)) cb(null, true);
+    else cb(new Error('Hanya file gambar yang diizinkan.'));
+  },
+});
+
+// Sajikan file yang di-upload secara statis
+app.use('/uploads', express.static(uploadDir));
+
+// Endpoint upload (login). Kembalikan path relatif: /uploads/<file>
+app.post('/api/upload', authRequired, upload.single('file'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Tidak ada file yang diunggah.' });
+  res.status(201).json({ url: `/uploads/${req.file.filename}` });
+});
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -74,11 +108,11 @@ app.delete('/api/auth/users/:id', authRequired, (req, res) => {
 // Menulis (POST/PUT/DELETE) wajib login.
 const RESOURCES = {
   research: {
-    columns: ['title', 'description', 'icon', 'icon_bg', 'tag', 'tag_color', 'tag_bg', 'tag_border', 'sort'],
+    columns: ['title', 'description', 'image', 'tag', 'tag_color', 'tag_bg', 'tag_border', 'sort'],
     order: 'sort, id',
   },
   team: {
-    columns: ['name', 'initials', 'role', 'affiliation', 'avatar_from', 'avatar_to', 'links', 'sort'],
+    columns: ['name', 'role', 'affiliation', 'image', 'links', 'sort'],
     order: 'sort, id',
     parse: (row) => ({ ...row, links: JSON.parse(row.links || '[]') }),
     serialize: (body) => {
@@ -92,11 +126,11 @@ const RESOURCES = {
     order: 'year DESC, sort, id',
   },
   facilities: {
-    columns: ['title', 'description', 'icon', 'icon_bg', 'sort'],
+    columns: ['title', 'description', 'image', 'sort'],
     order: 'sort, id',
   },
   news: {
-    columns: ['date', 'title', 'excerpt', 'icon', 'icon_bg', 'sort'],
+    columns: ['date', 'title', 'excerpt', 'image', 'sort'],
     order: 'sort, id',
   },
 };
@@ -192,6 +226,15 @@ app.delete('/api/messages/:id', authRequired, (req, res) => {
 });
 
 app.use((req, res) => res.status(404).json({ error: 'Endpoint tidak ditemukan.' }));
+
+// Error handler (mis. error upload multer: ukuran/tipe file)
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  const msg = err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE'
+    ? 'Ukuran file maksimal 5 MB.'
+    : err.message || 'Terjadi kesalahan server.';
+  res.status(400).json({ error: msg });
+});
 
 app.listen(PORT, () => {
   console.log(`✓ API LabRiset berjalan di http://localhost:${PORT}`);

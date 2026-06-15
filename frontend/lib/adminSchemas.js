@@ -1,13 +1,12 @@
 // Definisi field tiap resource untuk form CRUD di halaman admin.
-// type: text | textarea | number | json
+// type: text | textarea | number | json | image | date | year
 export const SCHEMAS = {
   research: {
     label: 'Penelitian',
     fields: [
       { name: 'title', label: 'Judul', type: 'text' },
       { name: 'description', label: 'Deskripsi', type: 'textarea' },
-      { name: 'icon', label: 'Ikon (emoji)', type: 'text' },
-      { name: 'icon_bg', label: 'Warna BG ikon', type: 'text' },
+      { name: 'image', label: 'Gambar (URL atau upload)', type: 'image' },
       { name: 'tag', label: 'Tag', type: 'text' },
       { name: 'tag_color', label: 'Warna teks tag', type: 'text' },
       { name: 'tag_bg', label: 'Warna BG tag', type: 'text' },
@@ -19,16 +18,14 @@ export const SCHEMAS = {
     label: 'Tim',
     fields: [
       { name: 'name', label: 'Nama', type: 'text' },
-      { name: 'initials', label: 'Inisial', type: 'text' },
       { name: 'role', label: 'Peran', type: 'text' },
       { name: 'affiliation', label: 'Afiliasi', type: 'text' },
-      { name: 'avatar_from', label: 'Gradient dari (hex)', type: 'text' },
-      { name: 'avatar_to', label: 'Gradient ke (hex)', type: 'text' },
+      { name: 'image', label: 'Foto (URL atau upload)', type: 'image' },
       {
         name: 'links',
         label: 'Links (format JSON)',
         type: 'json',
-        placeholder: '[{"title":"Email","label":"✉"},{"title":"GitHub","label":"⌨"}]',
+        placeholder: '[{"title":"Email"},{"title":"Scholar"},{"title":"GitHub"}]',
       },
       { name: 'sort', label: 'Urutan', type: 'number' },
     ],
@@ -36,8 +33,8 @@ export const SCHEMAS = {
   publications: {
     label: 'Publikasi',
     fields: [
-      { name: 'year', label: 'Tahun', type: 'number' },
       { name: 'title', label: 'Judul', type: 'text' },
+      { name: 'year', label: 'Tahun', type: 'year' },
       { name: 'authors', label: 'Penulis', type: 'text' },
       { name: 'venue', label: 'Venue / Jurnal', type: 'text' },
       { name: 'sort', label: 'Urutan', type: 'number' },
@@ -48,19 +45,17 @@ export const SCHEMAS = {
     fields: [
       { name: 'title', label: 'Judul', type: 'text' },
       { name: 'description', label: 'Deskripsi', type: 'textarea' },
-      { name: 'icon', label: 'Ikon (emoji)', type: 'text' },
-      { name: 'icon_bg', label: 'Warna BG ikon', type: 'text' },
+      { name: 'image', label: 'Gambar (URL atau upload)', type: 'image' },
       { name: 'sort', label: 'Urutan', type: 'number' },
     ],
   },
   news: {
     label: 'Berita',
     fields: [
-      { name: 'date', label: 'Tanggal (teks)', type: 'text' },
       { name: 'title', label: 'Judul', type: 'text' },
+      { name: 'date', label: 'Tanggal', type: 'date' },
       { name: 'excerpt', label: 'Ringkasan', type: 'textarea' },
-      { name: 'icon', label: 'Ikon (emoji)', type: 'text' },
-      { name: 'icon_bg', label: 'Warna BG ikon', type: 'text' },
+      { name: 'image', label: 'Gambar (URL atau upload)', type: 'image' },
       { name: 'sort', label: 'Urutan', type: 'number' },
     ],
   },
@@ -68,3 +63,5 @@ export const SCHEMAS = {
 
 // Urutan tab konten di dashboard
 export const RESOURCE_ORDER = ['research', 'team', 'publications', 'facilities', 'news'];
+
+// Catatan ikon link tim yang dikenali: Email, Scholar, LinkedIn, GitHub

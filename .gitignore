@@ -14,6 +14,10 @@ backend/database.sqlite
 backend/database.sqlite-shm
 backend/database.sqlite-wal
 
+# Gambar yang di-upload (simpan folder, abaikan isinya)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
 # Environment
 .env
 .env.local

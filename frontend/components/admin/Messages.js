@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { apiFetch } from '@/lib/auth';
+import Icon from '@/components/Icon';
 
 export default function Messages() {
   const [items, setItems] = useState([]);
@@ -53,8 +54,8 @@ export default function Messages() {
               </div>
               {(m.institution || m.purpose) && (
                 <div className="admin-msg-meta">
-                  {m.institution && <span>🏢 {m.institution}</span>}
-                  {m.purpose && <span>🏷️ {m.purpose}</span>}
+                  {m.institution && <span><Icon name="business" /> {m.institution}</span>}
+                  {m.purpose && <span><Icon name="sell" /> {m.purpose}</span>}
                 </div>
               )}
               <p className="admin-msg-body">{m.message}</p>

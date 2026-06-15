@@ -7,15 +7,16 @@ import { SCHEMAS, RESOURCE_ORDER } from '@/lib/adminSchemas';
 import AdminResource from '@/components/admin/AdminResource';
 import Messages from '@/components/admin/Messages';
 import Users from '@/components/admin/Users';
+import Icon from '@/components/Icon';
 
 const ICONS = {
-  research: '🔬',
-  team: '👥',
-  publications: '📚',
-  facilities: '🏢',
-  news: '📰',
-  messages: '✉️',
-  users: '🔑',
+  research: 'science',
+  team: 'groups',
+  publications: 'menu_book',
+  facilities: 'apartment',
+  news: 'newspaper',
+  messages: 'mail',
+  users: 'key',
 };
 
 export default function AdminPage() {
@@ -54,7 +55,7 @@ export default function AdminPage() {
       className={`admin-menu-item ${tab === item.key ? 'active' : ''}`}
       onClick={() => select(item.key)}
     >
-      <span className="admin-menu-icon">{ICONS[item.key]}</span>
+      <Icon name={ICONS[item.key]} className="admin-menu-icon" />
       {item.label}
     </button>
   );
@@ -66,11 +67,13 @@ export default function AdminPage() {
         onClick={() => setSidebarOpen(true)}
         aria-label="Buka menu"
       >
-        ☰
+        <Icon name="menu" />
       </button>
 
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="admin-sidebar-brand">⚙️ Admin LabRiset</div>
+        <div className="admin-sidebar-brand">
+          <Icon name="settings" /> Admin LabRiset
+        </div>
 
         <nav className="admin-menu">
           <p className="admin-menu-label">Konten</p>
@@ -81,8 +84,8 @@ export default function AdminPage() {
 
           <p className="admin-menu-label">Navigasi</p>
           <a className="admin-sidebar-link" href="/" target="_blank" rel="noreferrer">
-            <span className="admin-menu-icon">🌐</span>
-            Lihat Situs ↗
+            <Icon name="language" className="admin-menu-icon" />
+            Lihat Situs
           </a>
         </nav>
 
@@ -96,7 +99,9 @@ export default function AdminPage() {
               <div className="sub">Administrator</div>
             </div>
           </div>
-          <button className="admin-btn block" onClick={logout}>Keluar</button>
+          <button className="admin-btn block" onClick={logout}>
+            <Icon name="logout" /> Keluar
+          </button>
         </div>
       </aside>
 

@@ -1,3 +1,5 @@
+import Icon from '@/components/Icon';
+
 export default function Publications({ items = [] }) {
   return (
     <section id="publikasi">
@@ -16,7 +18,10 @@ export default function Publications({ items = [] }) {
               <div>
                 <h4>{p.title}</h4>
                 <div className="pub-authors">{p.authors}</div>
-                <div className="pub-venue">{p.venue}</div>
+                <div className="pub-venue">
+                  <Icon name="article" />
+                  {String(p.venue).replace(/^[^\p{L}\d]+/u, '')}
+                </div>
               </div>
             </div>
           ))}

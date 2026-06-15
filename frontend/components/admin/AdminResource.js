@@ -1,7 +1,15 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { apiFetch } from '@/lib/auth';
+import { apiFetch, uploadFile } from '@/lib/auth';
+import { resolveImage } from '@/lib/media';
+import { toISODate } from '@/lib/format';
+import Icon from '@/components/Icon';
+
+// Daftar tahun 1950 .. tahun sekarang (terbaru di atas)
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = [];
+for (let y = CURRENT_YEAR; y >= 1950; y--) YEARS.push(y);
 
 // Ubah satu item DB -> nilai form (string) sesuai tipe field
 function itemToForm(fields, item) {
@@ -9,6 +17,8 @@ function itemToForm(fields, item) {
   for (const f of fields) {
     const v = item ? item[f.name] : undefined;
     if (f.type === 'json') form[f.name] = v != null ? JSON.stringify(v, null, 2) : '';
+    else if (f.type === 'date') form[f.name] = toISODate(v);
+    else if (f.type === 'year') form[f.name] = v != null && v !== '' ? String(v) : String(CURRENT_YEAR);
     else form[f.name] = v != null ? String(v) : '';
   }
   return form;
@@ -19,7 +29,7 @@ function formToPayload(fields, form) {
   const payload = {};
   for (const f of fields) {
     const raw = form[f.name];
-    if (f.type === 'number') {
+    if (f.type === 'number' || f.type === 'year') {
       payload[f.name] = raw === '' ? 0 : Number(raw);
     } else if (f.type === 'json') {
       payload[f.name] = raw.trim() === '' ? [] : JSON.parse(raw); // bisa throw -> ditangkap caller
@@ -37,6 +47,7 @@ export default function AdminResource({ resource, label, fields }) {
   const [form, setForm] = useState({});
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(null); // nama field yang sedang upload
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -67,6 +78,20 @@ export default function AdminResource({ resource, label, fields }) {
   const cancel = () => { setEditingId(null); setError(''); };
 
   const onChange = (name, value) => setForm((f) => ({ ...f, [name]: value }));
+
+  const handleUpload = async (name, file) => {
+    if (!file) return;
+    setUploading(name);
+    setError('');
+    try {
+      const url = await uploadFile(file);
+      onChange(name, url);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setUploading(null);
+    }
+  };
 
   const save = async (e) => {
     e.preventDefault();
@@ -124,7 +149,54 @@ export default function AdminResource({ resource, label, fields }) {
           {fields.map((f) => (
             <div className="admin-field" key={f.name}>
               <label htmlFor={`${resource}-${f.name}`}>{f.label}</label>
-              {f.type === 'textarea' || f.type === 'json' ? (
+              {f.type === 'image' ? (
+                <div className="admin-image-field">
+                  <div className="admin-image-row">
+                    <input
+                      id={`${resource}-${f.name}`}
+                      type="text"
+                      value={form[f.name] ?? ''}
+                      placeholder="https://... atau klik Upload"
+                      onChange={(e) => onChange(f.name, e.target.value)}
+                    />
+                    <label className="admin-upload-btn">
+                      <Icon name="upload" />
+                      {uploading === f.name ? 'Mengunggah…' : 'Upload'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        disabled={uploading === f.name}
+                        onChange={(e) => handleUpload(f.name, e.target.files[0])}
+                      />
+                    </label>
+                  </div>
+                  {form[f.name] && (
+                    <div className="admin-image-preview">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={resolveImage(form[f.name])} alt="" />
+                    </div>
+                  )}
+                </div>
+              ) : f.type === 'date' ? (
+                <input
+                  id={`${resource}-${f.name}`}
+                  type="date"
+                  value={form[f.name] ?? ''}
+                  onChange={(e) => onChange(f.name, e.target.value)}
+                />
+              ) : f.type === 'year' ? (
+                <select
+                  id={`${resource}-${f.name}`}
+                  value={form[f.name] ?? ''}
+                  onChange={(e) => onChange(f.name, e.target.value)}
+                >
+                  <option value="">— Pilih Tahun —</option>
+                  {YEARS.map((y) => (
+                    <option key={y} value={y}>{y}</option>
+                  ))}
+                </select>
+              ) : f.type === 'textarea' || f.type === 'json' ? (
                 <textarea
                   id={`${resource}-${f.name}`}
                   value={form[f.name] ?? ''}

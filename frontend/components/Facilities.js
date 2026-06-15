@@ -1,3 +1,5 @@
+import Thumb from '@/components/Thumb';
+
 export default function Facilities({ items = [] }) {
   return (
     <section id="fasilitas">
@@ -11,8 +13,8 @@ export default function Facilities({ items = [] }) {
         <div className="facilities-grid">
           {items.map((f) => (
             <div className="fac-card" key={f.id}>
-              <div className="fac-img" style={{ background: f.icon_bg }}>
-                {f.icon}
+              <div className="fac-img">
+                <Thumb image={f.image} title={f.title} />
               </div>
               <div className="fac-body">
                 <h3>{f.title}</h3>
