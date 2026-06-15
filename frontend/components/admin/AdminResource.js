@@ -1,0 +1,176 @@
+'use client';
+
+import { useEffect, useState, useCallback } from 'react';
+import { apiFetch } from '@/lib/auth';
+
+// Ubah satu item DB -> nilai form (string) sesuai tipe field
+function itemToForm(fields, item) {
+  const form = {};
+  for (const f of fields) {
+    const v = item ? item[f.name] : undefined;
+    if (f.type === 'json') form[f.name] = v != null ? JSON.stringify(v, null, 2) : '';
+    else form[f.name] = v != null ? String(v) : '';
+  }
+  return form;
+}
+
+// Ubah nilai form -> payload yang dikirim ke API
+function formToPayload(fields, form) {
+  const payload = {};
+  for (const f of fields) {
+    const raw = form[f.name];
+    if (f.type === 'number') {
+      payload[f.name] = raw === '' ? 0 : Number(raw);
+    } else if (f.type === 'json') {
+      payload[f.name] = raw.trim() === '' ? [] : JSON.parse(raw); // bisa throw -> ditangkap caller
+    } else {
+      payload[f.name] = raw;
+    }
+  }
+  return payload;
+}
+
+export default function AdminResource({ resource, label, fields }) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editingId, setEditingId] = useState(null); // null = tidak ada form, 'new' = tambah
+  const [form, setForm] = useState({});
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await apiFetch(`/api/${resource}`);
+      setItems(data || []);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [resource]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const startCreate = () => {
+    setEditingId('new');
+    setForm(itemToForm(fields, null));
+    setError('');
+  };
+
+  const startEdit = (item) => {
+    setEditingId(item.id);
+    setForm(itemToForm(fields, item));
+    setError('');
+  };
+
+  const cancel = () => { setEditingId(null); setError(''); };
+
+  const onChange = (name, value) => setForm((f) => ({ ...f, [name]: value }));
+
+  const save = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      let payload;
+      try {
+        payload = formToPayload(fields, form);
+      } catch {
+        throw new Error('Format JSON pada salah satu field tidak valid.');
+      }
+      if (editingId === 'new') {
+        await apiFetch(`/api/${resource}`, { method: 'POST', body: JSON.stringify(payload) });
+      } else {
+        await apiFetch(`/api/${resource}/${editingId}`, { method: 'PUT', body: JSON.stringify(payload) });
+      }
+      setEditingId(null);
+      await load();
+    } catch (e2) {
+      setError(e2.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async (item) => {
+    if (!window.confirm(`Hapus item ini?\n\n${item[fields[0].name]}`)) return;
+    setError('');
+    try {
+      await apiFetch(`/api/${resource}/${item.id}`, { method: 'DELETE' });
+      await load();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const primary = fields[0].name;
+  const secondary = fields[1] ? fields[1].name : null;
+
+  return (
+    <div className="admin-panel">
+      <div className="admin-panel-head">
+        <h2>{label} <span className="admin-count">{items.length}</span></h2>
+        {editingId === null && (
+          <button className="admin-btn primary" onClick={startCreate}>+ Tambah</button>
+        )}
+      </div>
+
+      {error && <p className="admin-error">{error}</p>}
+
+      {editingId !== null && (
+        <form className="admin-form" onSubmit={save}>
+          <h3>{editingId === 'new' ? `Tambah ${label}` : `Edit ${label} #${editingId}`}</h3>
+          {fields.map((f) => (
+            <div className="admin-field" key={f.name}>
+              <label htmlFor={`${resource}-${f.name}`}>{f.label}</label>
+              {f.type === 'textarea' || f.type === 'json' ? (
+                <textarea
+                  id={`${resource}-${f.name}`}
+                  value={form[f.name] ?? ''}
+                  placeholder={f.placeholder || ''}
+                  rows={f.type === 'json' ? 5 : 3}
+                  onChange={(e) => onChange(f.name, e.target.value)}
+                />
+              ) : (
+                <input
+                  id={`${resource}-${f.name}`}
+                  type={f.type === 'number' ? 'number' : 'text'}
+                  value={form[f.name] ?? ''}
+                  placeholder={f.placeholder || ''}
+                  onChange={(e) => onChange(f.name, e.target.value)}
+                />
+              )}
+            </div>
+          ))}
+          <div className="admin-form-actions">
+            <button className="admin-btn primary" type="submit" disabled={saving}>
+              {saving ? 'Menyimpan…' : 'Simpan'}
+            </button>
+            <button className="admin-btn" type="button" onClick={cancel}>Batal</button>
+          </div>
+        </form>
+      )}
+
+      {loading ? (
+        <p className="admin-muted">Memuat…</p>
+      ) : (
+        <ul className="admin-list">
+          {items.length === 0 && <li className="admin-muted">Belum ada data.</li>}
+          {items.map((item) => (
+            <li className="admin-list-item" key={item.id}>
+              <div className="admin-list-text">
+                <strong>{String(item[primary])}</strong>
+                {secondary && <span>{String(item[secondary] ?? '')}</span>}
+              </div>
+              <div className="admin-list-actions">
+                <button className="admin-btn" onClick={() => startEdit(item)}>Edit</button>
+                <button className="admin-btn danger" onClick={() => remove(item)}>Hapus</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LabRiset — Laboratorium Teknologi Informasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0F1F3A;
+    --blue:   #1D6FEB;
+    --teal:   #0D9488;
+    --slate:  #475569;
+    --light:  #F0F4FB;
+    --white:  #FFFFFF;
+    --border: #D4DCE8;
+    --text:   #1E293B;
+    --muted:  #64748B;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--navy);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-logo-mark svg { width: 18px; height: 18px; }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--slate); text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-cta {
+    background: var(--blue); color: var(--white);
+    border: none; padding: 0.5rem 1.25rem;
+    border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: #1558cc; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--white);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(to right, rgba(229,231,235,0.8) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(229,231,235,0.8) 1px, transparent 1px),
+      radial-gradient(circle 500px at 20% 20%, rgba(139,92,246,0.3), transparent),
+      radial-gradient(circle 500px at 80% 80%, rgba(59,130,246,0.3), transparent);
+    background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+  }
+
+  /* Konten hero di atas layer gradient */
+  .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(29,111,235,0.08);
+    border: 1px solid rgba(29,111,235,0.25);
+    color: var(--blue);
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.35rem 1rem; border-radius: 99px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--navy);
+    max-width: 780px;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+
+  .hero p {
+    font-size: 1.1rem; color: var(--slate);
+    max-width: 560px; margin: 0 auto 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-weight: 600; text-decoration: none;
+    font-size: 0.95rem; transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: #1558cc; }
+
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    border: 1px solid var(--border);
+    font-weight: 500; text-decoration: none;
+    font-size: 0.95rem; transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--blue); background: rgba(29,111,235,0.05); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; justify-content: center;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.25rem; font-weight: 700;
+    color: var(--navy); display: block;
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue);
+    display: block; margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; line-height: 1.25;
+    color: var(--navy); margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 3rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #tentang { background: var(--light); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+
+  .about-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .about-icon.blue { background: #EFF6FF; }
+  .about-icon.teal { background: #F0FDFA; }
+
+  .about-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 0.75rem;
+  }
+
+  .about-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ─── RESEARCH ─── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .research-card:hover {
+    box-shadow: 0 8px 24px rgba(15,31,58,0.08);
+    transform: translateY(-3px);
+  }
+
+  .rc-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem; font-size: 1.5rem;
+  }
+
+  .research-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+
+  .research-card p { font-size: 0.875rem; color: var(--muted); }
+
+  .rc-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 0.25rem 0.65rem;
+    border-radius: 99px; border: 1px solid;
+  }
+
+  /* ─── TEAM ─── */
+  #tim { background: var(--light); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .team-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .team-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.2rem;
+    color: var(--white);
+  }
+
+  .team-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--navy); margin-bottom: 0.25rem;
+  }
+
+  .team-card .role { font-size: 0.8rem; color: var(--blue); font-weight: 500; margin-bottom: 0.5rem; }
+  .team-card .affil { font-size: 0.8rem; color: var(--muted); }
+
+  .team-links { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+
+  .team-link {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--light); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 0.8rem;
+    color: var(--slate); transition: background 0.2s;
+  }
+
+  .team-link:hover { background: var(--border); }
+
+  /* ─── PUBLICATIONS ─── */
+  .pub-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .pub-item {
+    display: grid; grid-template-columns: 56px 1fr;
+    gap: 1.25rem; align-items: start;
+    padding: 1.5rem; border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+  }
+
+  .pub-item:hover { border-color: var(--blue); }
+
+  .pub-year {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--blue); text-align: center;
+    background: #EFF6FF; border-radius: 8px;
+    padding: 0.5rem 0.25rem; line-height: 1.2;
+  }
+
+  .pub-item h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--navy); margin-bottom: 0.35rem;
+  }
+
+  .pub-authors { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
+
+  .pub-venue {
+    font-size: 0.8rem; font-weight: 500; color: var(--teal);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  /* ─── FACILITIES ─── */
+  #fasilitas { background: var(--light); }
+
+  .facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .fac-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .fac-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+
+  .fac-body { padding: 1.25rem 1.5rem; }
+
+  .fac-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+
+  .fac-body p { font-size: 0.875rem; color: var(--muted); }
+
+  /* ─── NEWS ─── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .news-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .news-img {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+
+  .news-body { padding: 1.25rem 1.5rem; }
+
+  .news-date { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+  .news-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+
+  .news-body p { font-size: 0.875rem; color: var(--muted); }
+
+  .news-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.82rem; font-weight: 600; color: var(--blue);
+    text-decoration: none; margin-top: 0.75rem;
+  }
+
+  /* ─── CONTACT ─── */
+  #kontak { background: var(--navy); color: var(--white); }
+
+  #kontak .section-title { color: var(--white); }
+  #kontak .section-sub { color: #94A3B8; }
+  #kontak .section-eyebrow { color: #60A5FA; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .cinfo-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .cinfo-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(29,111,235,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .cinfo-item h4 { font-size: 0.82rem; color: #64748B; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cinfo-item p { font-size: 0.9rem; color: #CBD5E1; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label { font-size: 0.8rem; color: #94A3B8; font-weight: 500; }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #475569; }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+
+  .form-group select option { background: var(--navy); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .btn-send {
+    background: var(--blue); color: var(--white);
+    border: none; padding: 0.75rem 1.75rem;
+    border-radius: 8px; font-weight: 600;
+    font-size: 0.95rem; cursor: pointer;
+    transition: background 0.2s; align-self: flex-start;
+  }
+
+  .btn-send:hover { background: #1558cc; }
+
+  /* ─── MAP PLACEHOLDER ─── */
+  .map-placeholder {
+    margin-top: 4rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.04);
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.5rem;
+    color: #475569; font-size: 0.9rem;
+  }
+
+  .map-placeholder span { font-size: 2rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #070F1E;
+    color: #475569;
+    padding: 3rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 3rem; flex-wrap: wrap;
+  }
+
+  .footer-brand h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; color: var(--white); font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand p { font-size: 0.82rem; max-width: 240px; }
+
+  .footer-col h5 {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #64748B;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .footer-col a { font-size: 0.85rem; color: #475569; text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    max-width: 1100px; margin: 2rem auto 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+
+    .about-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-badge span { animation: none; }
+    .research-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="4" r="2" fill="white"/>
+        <circle cx="14.5" cy="12" r="2" fill="white"/>
+        <circle cx="3.5" cy="12" r="2" fill="white"/>
+        <line x1="9" y1="6" x2="14.5" y2="10" stroke="white" stroke-width="1.2"/>
+        <line x1="9" y1="6" x2="3.5" y2="10" stroke="white" stroke-width="1.2"/>
+        <line x1="14.5" y1="12" x2="3.5" y2="12" stroke="white" stroke-width="1.2"/>
+      </svg>
+    </div>
+    LabRiset · Teknik Informatika
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#penelitian">Penelitian</a></li>
+    <li><a href="#tim">Tim</a></li>
+    <li><a href="#publikasi">Publikasi</a></li>
+    <li><a href="#fasilitas">Fasilitas</a></li>
+    <li><a href="#berita">Berita</a></li>
+  </ul>
+
+  <a href="#kontak" class="nav-cta">Hubungi Kami</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-badge">
+    <span></span>
+    Laboratorium Aktif · Universitas Negeri
+  </div>
+
+  <h1>Laboratorium <em>Teknik Mesin</em><br>Fakultas Teknik</h1>
+
+  <p>Pusat riset dan inovasi di bidang kecerdasan buatan, rekayasa perangkat lunak, dan sistem jaringan. Membuka peluang kolaborasi untuk peneliti, mahasiswa, dan industri.</p>
+
+  <div class="hero-actions">
+    <a href="#penelitian" class="btn-primary">Lihat Penelitian →</a>
+    <a href="#tim" class="btn-outline">Kenali Tim Kami</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Peneliti Aktif</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">47</span>
+      <span class="stat-label">Publikasi</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Proyek Berjalan</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2016</span>
+      <span class="stat-label">Tahun Berdiri</span>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="container">
+    <span class="section-eyebrow">Tentang Kami</span>
+    <h2 class="section-title">Mendorong Inovasi melalui Riset Berkualitas</h2>
+    <p class="section-sub">Kami berkomitmen menghasilkan penelitian berdampak tinggi dan mencetak generasi peneliti yang kompeten.</p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3>Visi</h3>
+        <p>Menjadi laboratorium riset unggulan di tingkat nasional dan internasional dalam pengembangan teknologi informasi yang inovatif, berkelanjutan, dan berdampak nyata bagi masyarakat.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Misi</h3>
+        <p>Menyelenggarakan riset berkualitas tinggi, membina sumber daya manusia yang inovatif, membangun kemitraan strategis dengan industri dan pemerintah, serta mempublikasikan hasil penelitian di jurnal bereputasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENELITIAN -->
+<section id="penelitian">
+  <div class="container">
+    <span class="section-eyebrow">Fokus Penelitian</span>
+    <h2 class="section-title">Area Riset Unggulan</h2>
+    <p class="section-sub">Empat pilar penelitian yang menjadi keunggulan kompetitif laboratorium kami.</p>
+
+    <div class="research-grid">
+
+      <div class="research-card">
+        <div class="rc-icon" style="background:#EFF6FF;">🤖</div>
+        <h3>Kecerdasan Buatan & Machine Learning</h3>
+        <p>Pengembangan model AI untuk visi komputer, NLP, dan sistem rekomendasi cerdas berbasis data lokal.</p>
+        <span class="rc-tag" style="background:#EFF6FF;color:#1D6FEB;border-color:#BFDBFE;">AI / ML</span>
+      </div>
+
+      <div class="research-card">
+        <div class="rc-icon" style="background:#F0FDFA;">🌐</div>
+        <h3>Rekayasa Perangkat Lunak</h3>
+        <p>Metodologi pengembangan sistem berbasis cloud-native, microservices, dan DevOps untuk skala enterprise.</p>
+        <span class="rc-tag" style="background:#F0FDFA;color:#0D9488;border-color:#99F6E4;">Software Eng.</span>
+      </div>
+
+      <div class="research-card">
+        <div class="rc-icon" style="background:#FEF3C7;">🔒</div>
+        <h3>Keamanan Siber</h3>
+        <p>Analisis ancaman, deteksi intrusi, kriptografi modern, dan keamanan sistem IoT serta infrastruktur kritis.</p>
+        <span class="rc-tag" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A;">Cybersecurity</span>
+      </div>
+
+      <div class="research-card">
+        <div class="rc-icon" style="background:#FDF2F8;">📡</div>
+        <h3>Jaringan & Sistem Terdistribusi</h3>
+        <p>Riset protokol jaringan generasi berikutnya, komputasi tepi (edge computing), dan sistem terdistribusi skala besar.</p>
+        <span class="rc-tag" style="background:#FDF2F8;color:#9D174D;border-color:#FBCFE8;">Networks</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIM -->
+<section id="tim">
+  <div class="container">
+    <span class="section-eyebrow">Tim Kami</span>
+    <h2 class="section-title">Peneliti & Staf Laboratorium</h2>
+    <p class="section-sub">Diperkuat oleh peneliti berpengalaman dan mahasiswa pascasarjana yang berdedikasi.</p>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#1D6FEB,#0D9488);">DS</div>
+        <h3>Dr. Dewi Santosa, M.T.</h3>
+        <div class="role">Ketua Laboratorium</div>
+        <div class="affil">Dosen Tetap · S3 ITB</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="Scholar">🎓</a>
+          <a class="team-link" href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#7C3AED,#1D6FEB);">RP</div>
+        <h3>Rizky Pratama, M.Sc.</h3>
+        <div class="role">Peneliti Senior — AI</div>
+        <div class="affil">Dosen Tetap · S2 UI</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="Scholar">🎓</a>
+          <a class="team-link" href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#0D9488,#059669);">AH</div>
+        <h3>Andi Hidayat, M.Kom.</h3>
+        <div class="role">Peneliti — Cybersecurity</div>
+        <div class="affil">Dosen Tetap · S2 UGM</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="Scholar">🎓</a>
+          <a class="team-link" href="#" title="GitHub">⌨</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#DC2626,#9D174D);">SN</div>
+        <h3>Siti Nuraini, M.T.</h3>
+        <div class="role">Peneliti — Jaringan</div>
+        <div class="affil">Dosen Luar Biasa · S2 ITS</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="Scholar">🎓</a>
+          <a class="team-link" href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#D97706,#B45309);">BW</div>
+        <h3>Bagas Wicaksono</h3>
+        <div class="role">Mahasiswa S2</div>
+        <div class="affil">Riset ML · Semester 3</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="GitHub">⌨</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg,#4F46E5,#7C3AED);">LF</div>
+        <h3>Lina Fitriani</h3>
+        <div class="role">Mahasiswi S2</div>
+        <div class="affil">Riset NLP · Semester 1</div>
+        <div class="team-links">
+          <a class="team-link" href="#" title="Email">✉</a>
+          <a class="team-link" href="#" title="GitHub">⌨</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIKASI -->
+<section id="publikasi">
+  <div class="container">
+    <span class="section-eyebrow">Publikasi</span>
+    <h2 class="section-title">Publikasi Terbaru</h2>
+    <p class="section-sub">Karya ilmiah kami yang telah diterbitkan di jurnal dan konferensi internasional bereputasi.</p>
+
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div>
+          <h4>Hybrid Transformer-CNN Architecture for Batik Pattern Recognition in Indonesian Cultural Heritage</h4>
+          <div class="pub-authors">Santosa D., Pratama R., Wicaksono B.</div>
+          <div class="pub-venue">📄 IEEE Transactions on Image Processing — Vol. 33, pp. 1124–1136</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div>
+          <h4>Intrusion Detection System using Federated Learning for IoT Network Environments</h4>
+          <div class="pub-authors">Hidayat A., Nuraini S., Santosa D.</div>
+          <div class="pub-venue">📄 Computers & Security — Vol. 138, pp. 103672</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <h4>Indonesian Sentiment Analysis Benchmark: A Multi-Domain Dataset and Evaluation Framework</h4>
+          <div class="pub-authors">Fitriani L., Pratama R., Santosa D.</div>
+          <div class="pub-venue">📄 International Journal of NLP · COLING 2023</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <h4>Edge-Assisted Real-Time Video Analytics for Smart Campus Surveillance Systems</h4>
+          <div class="pub-authors">Nuraini S., Hidayat A.</div>
+          <div class="pub-venue">📄 ACM MobiSys 2023 · Best Paper Nominee</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FASILITAS -->
+<section id="fasilitas">
+  <div class="container">
+    <span class="section-eyebrow">Fasilitas</span>
+    <h2 class="section-title">Infrastruktur & Peralatan</h2>
+    <p class="section-sub">Kami menyediakan fasilitas mutakhir untuk mendukung riset berkualitas tinggi.</p>
+
+    <div class="facilities-grid">
+
+      <div class="fac-card">
+        <div class="fac-img" style="background:#EFF6FF;">🖥️</div>
+        <div class="fac-body">
+          <h3>Klaster GPU Computing</h3>
+          <p>8× NVIDIA A100 80GB, 2× AMD EPYC 7763 CPU, 1TB RAM. Untuk pelatihan model deep learning skala besar.</p>
+        </div>
+      </div>
+
+      <div class="fac-card">
+        <div class="fac-img" style="background:#F0FDFA;">🌐</div>
+        <div class="fac-body">
+          <h3>Testbed Jaringan</h3>
+          <p>Infrastruktur jaringan SDN dengan 40 node, emulator 5G private, dan perangkat IoT untuk riset protokol.</p>
+        </div>
+      </div>
+
+      <div class="fac-card">
+        <div class="fac-img" style="background:#FEF3C7;">🔬</div>
+        <div class="fac-body">
+          <h3>Ruang Riset Kolaboratif</h3>
+          <p>Ruang kerja terbuka 120 m² dengan workstation personal, zona diskusi, dan fasilitas video conference.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BERITA -->
+<section id="berita">
+  <div class="container">
+    <span class="section-eyebrow">Berita & Kegiatan</span>
+    <h2 class="section-title">Terkini dari Laboratorium</h2>
+    <p class="section-sub">Update terbaru seputar penelitian, seminar, dan prestasi anggota laboratorium.</p>
+
+    <div class="news-grid">
+
+      <div class="news-card">
+        <div class="news-img" style="background:#EFF6FF;">🏆</div>
+        <div class="news-body">
+          <div class="news-date">15 November 2024</div>
+          <h3>Mahasiswa S2 Raih Best Paper di IEEE ICACSIS 2024</h3>
+          <p>Bagas Wicaksono berhasil meraih penghargaan Best Student Paper pada konferensi bergengsi ICACSIS di Jakarta.</p>
+          <a class="news-link" href="#">Baca selengkapnya →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-img" style="background:#F0FDFA;">🤝</div>
+        <div class="news-body">
+          <div class="news-date">3 Oktober 2024</div>
+          <h3>Penandatanganan MoU dengan PT. Telkom Indonesia</h3>
+          <p>Laboratorium resmi menjalin kerjasama riset dan pengembangan dengan Divisi Digital PT. Telkom Indonesia.</p>
+          <a class="news-link" href="#">Baca selengkapnya →</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-img" style="background:#FDF2F8;">📅</div>
+        <div class="news-body">
+          <div class="news-date">20 September 2024</div>
+          <h3>Workshop Intensif: Computer Vision dengan PyTorch</h3>
+          <p>Workshop 3 hari untuk mahasiswa dan dosen dengan narasumber dari Google Research dan Institut Teknologi Bandung.</p>
+          <a class="news-link" href="#">Baca selengkapnya →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="container">
+    <span class="section-eyebrow">Kontak</span>
+    <h2 class="section-title">Mari Berkolaborasi</h2>
+    <p class="section-sub">Kami terbuka untuk kerjasama riset, magang, dan kemitraan dengan industri maupun institusi.</p>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📍</div>
+          <div>
+            <h4>Alamat</h4>
+            <p>Gedung Teknik Informatika, Lantai 3, Ruang 301<br>Fakultas Teknik, Universitas Negeri<br>Jl. Kampus Raya No. 1, Kota</p>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>lab.riset@ft.universitas.ac.id</p>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📞</div>
+          <div>
+            <h4>Telepon</h4>
+            <p>(0123) 456-7890 ext. 301</p>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">⏰</div>
+          <div>
+            <h4>Jam Operasional</h4>
+            <p>Senin – Jumat: 08.00 – 17.00 WIB</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Dr. Budi Santoso" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="budi@institusi.ac.id" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Institusi / Perusahaan</label>
+          <input type="text" placeholder="Universitas / Perusahaan Anda" />
+        </div>
+        <div class="form-group">
+          <label>Keperluan</label>
+          <select>
+            <option value="">— Pilih Keperluan —</option>
+            <option>Kolaborasi Riset</option>
+            <option>Magang / Penelitian Mahasiswa</option>
+            <option>Kemitraan Industri</option>
+            <option>Undangan Seminar / Workshop</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea placeholder="Ceritakan proposal atau kebutuhan Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn-send">Kirim Pesan →</button>
+      </form>
+
+    </div>
+
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p>Peta lokasi laboratorium — embed Google Maps di sini</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <h4>Laboratorium Riset Teknologi Informasi</h4>
+      <p>Fakultas Teknik · Universitas Negeri<br>Berafiliasi dengan Kemendikbudristek RI</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Navigasi</h5>
+      <ul>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#penelitian">Fokus Penelitian</a></li>
+        <li><a href="#tim">Tim Peneliti</a></li>
+        <li><a href="#publikasi">Publikasi</a></li>
+        <li><a href="#fasilitas">Fasilitas</a></li>
+        <li><a href="#berita">Berita</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Tautan</h5>
+      <ul>
+        <li><a href="#">Universitas</a></li>
+        <li><a href="#">Fakultas Teknik</a></li>
+        <li><a href="#">Google Scholar</a></li>
+        <li><a href="#">SINTA Ristekdikti</a></li>
+        <li><a href="#">Portal e-Journal</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Media Sosial</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Laboratorium Riset Teknologi Informasi. Semua hak dilindungi.</span>
+    <span>Dibuat dengan ❤ oleh Tim Lab</span>
+  </div>
+</footer>
+
+</body>
+</html>
